@@ -1,0 +1,77 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleared</title>
+<style>
+body{margin:0;font-family:-apple-system;background:#08122a;color:white}
+.screen{display:none;padding:20px}
+.active{display:block}
+.card{background:#132a61;padding:18px;border-radius:16px;margin:12px 0}
+button{padding:12px 16px;border:none;border-radius:10px;margin-top:10px}
+.like{background:#ff4d6d;color:white}
+.primary{background:#f0c97d;color:black}
+.prompt{border:1px solid rgba(255,255,255,0.2);padding:14px;border-radius:12px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<div id="home" class="screen active">
+<h2>✈️ Cleared</h2>
+
+<div class="card">
+<h3>Sarah, 29</h3>
+<p>Flight Attendant • DFW • Commutes PHX</p>
+
+<div class="prompt" onclick="likePrompt('Barcelona')">
+<b>Best layover city:</b><br>Barcelona 🇪🇸
+</div>
+
+<div class="prompt" onclick="likePrompt('Coffee')">
+<b>You’ll win me over if:</b><br>you know good airport coffee
+</div>
+
+</div>
+</div>
+
+<div id="like" class="screen">
+<h3>❤️ Send Like</h3>
+<p id="likedText"></p>
+<input id="msg" placeholder="Say something..." style="padding:10px;width:80%">
+<br>
+<button class="primary" onclick="match()">Send</button>
+</div>
+
+<div id="match" class="screen">
+<h2>✈️ You’re Cleared</h2>
+<button class="primary" onclick="go('chat')">Start Chat</button>
+</div>
+
+<div id="chat" class="screen">
+<h2>Chat</h2>
+<div id="messages"></div>
+<input id="chatInput" placeholder="Message..." style="padding:10px;width:70%">
+<button onclick="send()">Send</button>
+</div>
+
+<script>
+function go(s){
+document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'))
+document.getElementById(s).classList.add('active')
+}
+function likePrompt(text){
+document.getElementById('likedText').innerText="You liked: "+text
+go('like')
+}
+function match(){go('match')}
+function send(){
+let msg=document.getElementById('chatInput').value
+if(!msg)return
+document.getElementById('messages').innerHTML+="<p>"+msg+"</p>"
+document.getElementById('chatInput').value=""
+}
+</script>
+
+</body>
+</html>
